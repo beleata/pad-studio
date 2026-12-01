@@ -2,9 +2,11 @@
 
 **От технически чертеж в PDF до отпечатък за KiCad.** Pad Studio е локален редактор за Windows с интерфейс на български. Избираш площадките от чертежа на производителя, задаваш реалните размери в милиметри и получаваш файл `.kicad_mod`.
 
-**[Изтегли за Windows x64](https://github.com/beleata/pad-studio/releases/latest/download/PadStudio.exe)** · **[Демонстрация с български глас · MP4 · 3:15](https://github.com/beleata/pad-studio/releases/download/v1.0.0/PadStudio-demo-bg.mp4)**
+**[Изтегли за Windows x64](https://github.com/beleata/pad-studio/releases/latest/download/PadStudio.exe)** · **[Изтегли видеото · MP4 · 3:15](https://github.com/beleata/pad-studio/releases/download/v1.0.0/PadStudio-demo-bg.mp4)**
 
-[![Pad Studio — от чертежа до KiCad. Кликни за видеото.](docs/video-preview.png)](https://github.com/beleata/pad-studio/releases/download/v1.0.0/PadStudio-demo-bg.mp4)
+## Видео демонстрация
+
+https://github.com/user-attachments/assets/228e8bc3-1100-4639-9fe7-0e06b149e419
 
 ## Инсталация
 
