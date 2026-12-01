@@ -8,4 +8,5 @@ The Windows build uses CPython 3.13.1 (64-bit), Tk and the packages pinned below
 - [opencv-python-headless 5.1.0.95](https://files.pythonhosted.org/packages/6b/51/33b8c7255f3bdd920d6238aa478faf1e2136d5a51f17d826c13902ca7195/opencv_python_headless-5.1.0.95.tar.gz)
 - [PyInstaller 6.22.3](https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz)
 - [MuPDF 1.28.2](https://github.com/ArtifexSoftware/mupdf/tree/1.28.2)
+- [pyclipper 1.4.0](https://pypi.org/project/pyclipper/1.4.0/) is used to check overlapping pad polygons.
 - [CPython 3.13.1](https://www.python.org/downloads/release/python-3131/)

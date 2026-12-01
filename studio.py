@@ -1,3 +1,7 @@
+if __name__ == "__main__":
+    from multiprocessing import freeze_support
+    freeze_support()
+
 import copy
 import io
 import json
@@ -138,6 +142,11 @@ class Studio:
         self.doc=None
         self.dirty=False
         self.path=None
+        self.source_path=None
+        self.model_window=None
+        self.last_provider="Автоматично"
+        self.session_keys={}
+        self.model_choices={}
         self.states={}
         self.candidates=[]
         self.slots=[]
@@ -174,6 +183,8 @@ class Studio:
         mid.pack(fill="both",expand=True)
         side=ttk.Frame(mid,width=330,padding=(9,4))
         side.pack(side="right",fill="y")
+        self.auto_button=ttk.Button(side,text="Автоматично с модел…",style="Accent.TButton",command=self.automatic)
+        self.auto_button.pack(fill="x",pady=(0,5))
         tools=ttk.LabelFrame(side,text="Работа върху чертежа",padding=5)
         tools.pack(fill="x")
         for i,(key,label) in enumerate([("region","Област за търсене"),("cal","Калибрирай"),("group","Добави подобни"),("one","Една площадка"),("slot","Крепеж / отвор"),("grid","Точен масив"),("poly","Многоъгълна площадка"),("body","Контур на корпус"),("origin","Начало (0, 0)"),("bodypoly","Корпус по точки"),("table","Покажи таблица"),("select","Избор")]):
@@ -242,14 +253,24 @@ class Studio:
         ans=messagebox.askyesnocancel("Проект","Да запазя ли промените в проекта?",parent=self.root)
         return self.save() if ans else ans is False
     def close(self):
+        if self.model_window:
+            self.model_window.close()
+            if self.model_window:return
         if self.discard():self.root.destroy()
-    def install(self,data,label,page=0,states=None,path=None):
+    def automatic(self):
+        from assistant_ui import ModelWindow
+        if self.model_window:
+            self.model_window.window.lift()
+        else:
+            self.model_window=ModelWindow(self)
+    def install(self,data,label,page=0,states=None,path=None,source_path=None):
         doc=pdf.open(stream=data,filetype="pdf")
         if doc.needs_pass or not 0<=page<len(doc):
             doc.close()
             raise ValueError("PDF файлът е заключен или страницата липсва.")
         if self.doc:self.doc.close()
         self.doc,self.pdfdata,self.label,self.path,self.page=doc,data,label,path,page
+        self.source_path=source_path
         self.states=states or {}
         self.dirty=False
         self.filename.set(label[:42])
@@ -297,7 +318,7 @@ class Studio:
     def open_pdf(self):
         path=filedialog.askopenfilename(filetypes=[("PDF","*.pdf")])
         if path and self.discard():
-            try:self.install(Path(path).read_bytes(),Path(path).name)
+            try:self.install(Path(path).read_bytes(),Path(path).name,source_path=path)
             except Exception as e:self.error(e)
     def error(self,e):messagebox.showerror("Pad Studio",str(e),parent=self.root)
     def save(self):
@@ -887,4 +908,8 @@ class Studio:
 if __name__=="__main__":
     root=tk.Tk()
     app=Studio(root)
+    if len(sys.argv)==2 and Path(sys.argv[1]).suffix.lower()==".pdf":
+        source=Path(sys.argv[1]).resolve()
+        try:app.install(source.read_bytes(),source.name,source_path=source)
+        except (OSError,ValueError) as error:app.error(error)
     root.mainloop()
